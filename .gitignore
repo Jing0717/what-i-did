@@ -1,0 +1,13 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+output/*.md
+output/*.pptx
+input/commits/*.json
+input/notes/*.md
+!input/commits/.gitkeep
+!input/notes/.gitkeep
+!output/.gitkeep
