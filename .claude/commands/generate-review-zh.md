@@ -1,8 +1,12 @@
-請讀取以下所有資料，產出完整的中文 performance review：
+請依以下優先順序讀取資料，產出完整的中文 performance review：
 
-- `input/commits/*.json` — 所有 GitLab commits
-- `input/notes/*.md` — 個人筆記
-- `templates/review_template.md` — 輸出格式模板
+1. **優先**：`output/summary/*.md` — 已經過 user 確認的月份摘要（若存在）
+2. **補充**：`input/commits/*.yaml`、`input/issues/*.yaml` — 原始資料（補充 summary 未涵蓋的細節）
+3. `input/notes/*.md` — 個人筆記
+4. `templates/review_template.md` — 輸出格式模板
+
+若 `output/summary/` 不存在或為空，請提醒 user 先依序執行以下指令確認資料後再產出：
+`/summarize-projects` → `/summarize-monthly` → `/summarize-commits`
 
 ---
 

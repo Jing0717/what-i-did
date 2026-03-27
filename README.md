@@ -96,8 +96,12 @@ Claude 會自動讀取 `input/` 下所有資料並顯示 summary。
 
 | 指令 | 說明 |
 |------|------|
-| `/summarize-project [name]` | 摘要某個 project 的 commits |
-| `/worthy-commits` | 挑出值得放進 review 的工作 |
+| `/filter-commits` | 過濾低價值 commits，確認後直接修改 `input/commits/` |
+| `/summarize-projects` | 整理所有 projects 的活躍期間與主要貢獻，產出 SOW 建議填法 |
+| `/summarize-monthly` | 依月份整理工作摘要，存至 `output/summary/` |
+| `/summarize-commits` | 整理所有 commits 重點，分 Tier 存至 `output/summary/commits.md` |
+| `/collect-lessons` | 引導式問答收集 Lesson Learn，存至 `input/notes/lessons.md` |
+| `/collect-ai-usage` | 引導式問答收集 AI-Native 使用狀況，存至 `input/notes/ai_usage.md` |
 | `/draft-section [段落名稱]` | 草擬指定段落 |
 | `/generate-review-zh` | 產出完整中文 review |
 | `/generate-review-en` | 翻譯為英文版 |
@@ -106,12 +110,17 @@ Claude 會自動讀取 `input/` 下所有資料並顯示 summary。
 ### 建議流程
 
 ```
-/worthy-commits                      ← 先確認哪些工作值得提
-/draft-section SOW                   ← 草擬各段落，和 Claude 討論調整
+/filter-commits                      ← 過濾低價值 commits（merge、version bump 等）
+/summarize-projects                  ← 整理所有 projects，產出 SOW 建議填法
+/summarize-monthly                   ← 依月份整理，有缺漏可直接編輯 output/summary/
+/summarize-commits                   ← 整理 commits 重點，分 Tier 存至 output/summary/commits.md
+/collect-lessons                     ← 問答收集 Lesson Learn（需要 user 主導）
+/collect-ai-usage                    ← 問答收集 AI 使用狀況（需要 user 主導）
+/draft-section SOW                   ← 草擬各段落，來回討論調整
 /draft-section Top 3 Contributions
-/generate-review-zh                  ← 確認方向後產出完整版
-/generate-review-en
-/generate-ppt                        ← 選填
+/generate-review-zh                  ← 方向確認後產出完整版（優先讀 output/summary/）
+/generate-review-en                  ← 產出英文版
+/generate-ppt                        ← 產出投影片（選填）
 ```
 
 ## 輸出

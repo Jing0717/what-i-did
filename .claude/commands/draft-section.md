@@ -26,7 +26,7 @@
 
 **SOW table**：
 - 以月份為單位，整合當月跨 project 的主要工作
-- Duration 格式：Jan 2026、Feb 2026...
+- Duration 格式：2025.10、2025.11、2025.12、2026.01...
 
 **Top 3 Contributions**：
 - Title 要簡潔有力（一句話）

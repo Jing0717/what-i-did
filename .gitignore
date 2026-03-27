@@ -6,6 +6,7 @@ __pycache__/
 dist/
 output/*.md
 output/*.pptx
+output/summary/
 input/commits/*.yaml
 input/issues/*.yaml
 input/notes/*.md
