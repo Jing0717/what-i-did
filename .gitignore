@@ -6,7 +6,7 @@ __pycache__/
 dist/
 output/*.md
 output/*.pptx
-input/commits/*.json
+input/commits/*.yaml
 input/notes/*.md
 !input/commits/.gitkeep
 !input/notes/.gitkeep

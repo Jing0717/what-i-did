@@ -11,24 +11,24 @@
 
 ## 資料結構說明
 
-### commits JSON 格式
-```json
-{
-  "project": "group/repo-name",
-  "since": "2025-09-01",
-  "until": "2026-03-27",
-  "total": 42,
-  "commits": [
-    {
-      "id": "abc1234",
-      "date": "2026-03-15",
-      "author": "Penny",
-      "message": "feat: add OAuth2 login flow",
-      "body": "optional extended description"
-    }
-  ]
-}
+### commits YAML 格式
+```yaml
+project: group/repo-name
+since: 2025-09-01
+until: 2026-03-27
+total: 42
+commits:
+  - id: abc1234
+    date: 2026-03-15
+    message: "feat: add OAuth2 login flow"
+  - id: def5678
+    date: 2026-03-10
+    message: "fix: resolve race condition in auth middleware"
+    body: |
+      extended description (only present when non-empty)
 ```
+
+所有 commits 都屬於同一個 user（由 GITLAB_USERNAME 設定），檔案中不含 author 欄位。
 
 ### Review Template
 
