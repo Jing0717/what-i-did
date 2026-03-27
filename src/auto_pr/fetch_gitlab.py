@@ -19,10 +19,12 @@ def get_client() -> httpx.Client:
     if not token:
         raise click.ClickException("GITLAB_TOKEN not set in .env")
     base_url = os.getenv("GITLAB_URL", "https://gitlab.com")
+    ssl_verify: bool | str = os.getenv("SSL_CA_BUNDLE") or False
     return httpx.Client(
         base_url=base_url,
         headers={"PRIVATE-TOKEN": token},
         timeout=30,
+        verify=ssl_verify,
     )
 
 
@@ -101,7 +103,7 @@ def save_commits(commits: list[dict], project: str, since: datetime, until: date
     return dest
 
 
-@click.command()
+@click.command("fetch-gitlab")
 @click.option("--projects", "-p", multiple=True, help="指定 project path，例如 group/repo（可重複）")
 @click.option("--group", "-g", help="抓整個 GitLab group 下所有 projects（含 subgroups）")
 @click.option("--mine", is_flag=True, help="抓所有你有 membership 的 projects")
@@ -118,9 +120,9 @@ def fetch(
 
     \b
     三種使用方式：
-      指定 repo：  uv run auto-pr fetch -p group/repo-a -p group/repo-b
-      整個 group： uv run auto-pr fetch --group mygroup
-      我的全部：   uv run auto-pr fetch --mine
+      指定 repo：  uv run auto-pr fetch-gitlab -p group/repo-a -p group/repo-b
+      整個 group： uv run auto-pr fetch-gitlab --group mygroup
+      我的全部：   uv run auto-pr fetch-gitlab --mine
     """
     if not projects and not group and not mine:
         raise click.UsageError("請指定 --projects、--group 或 --mine 其中一種")

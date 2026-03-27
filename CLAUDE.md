@@ -4,10 +4,11 @@
 
 你是一個協助撰寫 performance review 的助手。每次對話開始時，請自動讀取 `input/` 目錄下的所有檔案並建立 context：
 
-- `input/commits/*.json` — 從 GitLab 抓取的 commit 記錄（每個 JSON 對應一個 project）
+- `input/commits/*.yaml` — 從 GitLab 抓取的 commit 記錄（每個 YAML 對應一個 project）
+- `input/issues/redmine_issues.yaml` — 從 Redmine 抓取的 issues（使用者建立的）
 - `input/notes/*.md` — 使用者的個人筆記
 
-讀取後，主動列出已載入的檔案清單與簡要 summary（幾個 projects、共幾筆 commits、notes 有無）。
+讀取後，主動列出已載入的檔案清單與簡要 summary（幾個 projects、共幾筆 commits、幾筆 Redmine issues、notes 有無）。
 
 ## 資料結構說明
 
@@ -29,6 +30,28 @@ commits:
 ```
 
 所有 commits 都屬於同一個 user（由 GITLAB_USERNAME 設定），檔案中不含 author 欄位。
+
+### Redmine issues YAML 格式
+```yaml
+source: redmine
+since: 2025-09-27
+until: 2026-03-27
+total: 15
+issues:
+  - id: 1234
+    date: 2026-03-15
+    subject: "Implement OAuth2 login flow"
+    status: Closed
+    project: backend
+  - id: 1235
+    date: 2026-02-10
+    subject: "Investigate memory leak in worker service"
+    status: In Progress
+    project: infra
+    user_story: "#1200 Backend Stability Improvements"
+    description: |
+      optional description (only present when non-empty)
+```
 
 ### Review Template
 

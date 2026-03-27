@@ -1,6 +1,6 @@
 # Auto Performance Review
 
-用 GitLab commits + 個人筆記，透過 Claude Code 互動產出 performance review。
+用 GitLab commits + Redmine issues + 個人筆記，透過 Claude Code 互動產出 performance review。
 
 ## 前置需求
 
@@ -28,48 +28,67 @@ cp .env.example .env
 GITLAB_URL=https://gitlab.com      # 或你的 self-hosted GitLab URL
 GITLAB_TOKEN=your_token_here       # Personal Access Token（需要 read_api 權限）
 GITLAB_USERNAME=your_username      # 你的 GitLab 帳號名稱
+
+REDMINE_URL=https://redmine.yourcompany.com
+REDMINE_API_KEY=your_api_key_here  # My account → API access key
+
+# 公司內網有 self-signed 憑證時設定，未設定則停用 SSL 驗證
+# SSL_CA_BUNDLE=/path/to/company-ca.pem
 ```
 
-### 3. 抓取 GitLab commits
-
-三種方式擇一：
+### 3. 抓取資料
 
 ```bash
-# 指定特定 repo
-uv run auto-pr fetch -p mygroup/backend -p mygroup/frontend
+# GitLab commits（三種方式擇一）
+uv run auto-pr fetch-gitlab --group mygroup
+uv run auto-pr fetch-gitlab -p mygroup/backend -p mygroup/frontend
+uv run auto-pr fetch-gitlab --mine
 
-# 整個 group（含 subgroups）
-uv run auto-pr fetch --group mygroup
-
-# 所有你有 membership 的 repos
-uv run auto-pr fetch --mine
+# Redmine issues
+uv run auto-pr fetch-redmine
 ```
 
-預設抓最近 6 個月，可用 `--months` 調整：
+預設抓最近 6 個月，可用 `--months` 調整。
 
-```bash
-uv run auto-pr fetch --group mygroup --months 6
-```
+抓完的資料：
+- `input/commits/` — 每個 GitLab project 一個 `.yaml`
+- `input/issues/` — 每個 Redmine user story 一個 `.yaml`
 
-抓完的資料會存在 `input/commits/` 下，每個 project 一個 `.yaml` 檔。
+### 4. 整理 input 資料
 
-### 4. 加入個人筆記（選填）
+**這步很重要**，花幾分鐘檢查並清理，產出品質會更好。
 
-把這半年的工作筆記、記憶中的事、想放進 review 的素材，貼進：
+**整理 GitLab commits（`input/commits/`）：**
+- 刪除不相關或不重要的 project 檔案
+- 可以刪除單一 commit 記錄（例如純 config 調整、版本 bump）
+
+**整理 Redmine issues（`input/issues/`）：**
+- 刪除沒有實際參與的 user story 檔案
+- 可以刪除單一 issue 記錄（例如只是建了 ticket 但沒跟進的）
+
+### 5. 補充個人筆記
+
+把這半年記憶中的事、commits 裡看不出來的工作、想特別強調的貢獻，貼進：
 
 ```
 input/notes/notes.md
 ```
 
-格式不限，條列或段落都可以。
+格式不限，條列或段落都可以。例如：
 
-### 5. 開啟 Claude Code，開始互動
+```
+- Q4 跨部門 API 整合，和 infra team 來回討論了三週
+- 幫新人 onboarding，帶了兩個人
+- 主導 incident 處理，寫了 post-mortem
+```
+
+### 6. 開啟 Claude Code，開始互動
 
 ```bash
 claude
 ```
 
-Claude 會自動讀取 `input/` 下所有資料並顯示摘要。
+Claude 會自動讀取 `input/` 下所有資料並顯示 summary。
 
 ## 可用 Skills
 
@@ -87,12 +106,12 @@ Claude 會自動讀取 `input/` 下所有資料並顯示摘要。
 ### 建議流程
 
 ```
-/worthy-commits              ← 先看哪些 commits 值得提
-/draft-section SOW           ← 草擬各段落，和 Claude 討論調整
+/worthy-commits                      ← 先確認哪些工作值得提
+/draft-section SOW                   ← 草擬各段落，和 Claude 討論調整
 /draft-section Top 3 Contributions
-/generate-review-zh          ← 確認方向後產出完整版
+/generate-review-zh                  ← 確認方向後產出完整版
 /generate-review-en
-/generate-ppt                ← 選填
+/generate-ppt                        ← 選填
 ```
 
 ## 輸出
@@ -123,11 +142,13 @@ auto-performance-review/
 ├── templates/
 │   └── review_template.md       # Review 結構模板
 ├── input/
-│   ├── commits/                 # fetch 產出的 YAML（git ignored）
+│   ├── commits/                 # fetch-gitlab 產出（git ignored）
+│   ├── issues/                  # fetch-redmine 產出（git ignored）
 │   └── notes/                   # 個人筆記（git ignored）
 ├── output/                      # 產出的 review（git ignored）
 ├── .claude/commands/            # 自訂 skills
 └── src/auto_pr/
     ├── cli.py
-    └── fetch_gitlab.py
+    ├── fetch_gitlab.py
+    └── fetch_redmine.py
 ```
