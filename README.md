@@ -154,7 +154,16 @@ auto-performance-review/
 │   ├── commits/                 # fetch-gitlab 產出（git ignored）
 │   ├── issues/                  # fetch-redmine 產出（git ignored）
 │   └── notes/                   # 個人筆記（git ignored）
-├── output/                      # 產出的 review（git ignored）
+├── output/
+│   ├── summary/                 # 所有 skills 的中間產出（git ignored）
+│   │   ├── projects.md
+│   │   ├── commits.md
+│   │   ├── lessons.md
+│   │   ├── ai_usage.md
+│   │   └── monthly/
+│   ├── review_zh.md             # 最終中文 review（git ignored）
+│   ├── review_en.md             # 最終英文 review（git ignored）
+│   └── slides.md                # Marp 投影片（git ignored）
 ├── .claude/commands/            # 自訂 skills
 └── src/auto_pr/
     ├── cli.py

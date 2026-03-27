@@ -9,7 +9,6 @@ output/*.pptx
 output/summary/
 input/commits/*.yaml
 input/issues/*.yaml
-input/notes/*.md
 input/notes/**/*.md
 !input/commits/.gitkeep
 !input/issues/.gitkeep

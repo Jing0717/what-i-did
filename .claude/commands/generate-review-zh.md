@@ -1,12 +1,18 @@
-請依以下優先順序讀取資料，產出完整的中文 performance review：
+請讀取 `output/summary/` 下所有資料，產出完整的中文 performance review：
 
-1. **優先**：`output/summary/*.md` — 已經過 user 確認的月份摘要（若存在）
-2. **補充**：`input/commits/*.yaml`、`input/issues/*.yaml` — 原始資料（補充 summary 未涵蓋的細節）
-3. `input/notes/*.md` — 個人筆記
-4. `templates/review_template.md` — 輸出格式模板
+- `output/summary/projects.md` — 各 project 概覽與 SOW 建議
+- `output/summary/commits.md` — commits 重點（Tier 1 / Tier 2）
+- `output/summary/monthly/*.md` — 各月份工作摘要
+- `output/summary/lessons.md` — Lesson Learn 素材（若存在）
+- `output/summary/ai_usage.md` — AI-Native 使用素材（若存在）
+- `templates/review_template.md` — 輸出格式模板
 
-若 `output/summary/` 不存在或為空，請提醒 user 先依序執行以下指令確認資料後再產出：
-`/summarize-projects` → `/summarize-monthly` → `/summarize-commits`
+若 `output/summary/` 缺少關鍵檔案，請提醒 user 先執行對應指令：
+- 缺 `projects.md` → `/summarize-projects`
+- 缺 `commits.md` → `/summarize-commits`
+- 缺 `monthly/` → `/summarize-monthly`
+- 缺 `lessons.md` → `/collect-lessons`
+- 缺 `ai_usage.md` → `/collect-ai-usage`
 
 ---
 
@@ -21,16 +27,16 @@
    `<!-- 建議插入：API spec 截圖或 Swagger UI -->`
    `<!-- 建議插入：監控 dashboard 截圖（顯示效能改善前後對比）-->`
 
-**各段落資料來源策略：**
+**各段落資料來源：**
 
-- **SOW table**：從 commits 的日期分佈，依月份整理主要工作
-- **Top 3 Contributions**：從 Tier 1 commits 選最有代表性的三個
-- **Lesson Learn**：優先從 notes 找，其次從 bug fix / hotfix commits 推斷
-- **Deliverables**：選三個最具體、有產出物的工作
-- **AI-Native**：從 commits 找 AI 相關工作 + notes 中的 AI 使用紀錄
-- **Summary**：整合所有段落的核心亮點，3-5 句話
-- **Goals**：根據當前工作方向合理推斷，加 TODO 讓 user 確認
-- **Suggestion**：從 Lesson Learn 的 long-term solution 延伸
+- **SOW table** → `projects.md` 的 SOW 建議填法 + `monthly/` 補充
+- **Top 3 Contributions** → `commits.md` Tier 1
+- **Lesson Learn** → `lessons.md`
+- **Top 3 Deliverables** → `commits.md` Tier 1 中最有具體產出的項目
+- **AI-Native** → `ai_usage.md`
+- **Summary** → 整合所有段落核心亮點，3-5 句話
+- **Goals** → 根據當前工作方向推斷，加 TODO 讓 user 確認
+- **Suggestion** → 從 `lessons.md` 的 long-term solution 延伸
 
 ---
 

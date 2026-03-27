@@ -5,7 +5,7 @@
 **步驟：**
 
 1. 將所有 commits（依 `date` 欄位）和 issues（依 `date` 欄位）按月份分組
-2. 每個月產出一個獨立的 markdown 檔案，存至 `output/summary/YYYY-MM.md`
+2. 每個月產出一個獨立的 markdown 檔案，存至 `output/summary/monthly/YYYY-MM.md`
 3. 如果 `input/notes/` 有內容，將相關段落對應到月份（無法判斷月份的歸到最早的月份）
 
 **每個月的格式：**
@@ -43,8 +43,8 @@
 - 沒有 commits 也沒有 issues 的月份不產出檔案
 - 產出後列出所有產出的檔案路徑，例如：
   ```
-  output/summary/2025-10.md
-  output/summary/2025-11.md
+  output/summary/monthly/2025-10.md
+  output/summary/monthly/2025-11.md
   ...
   ```
-- 最後問 user：「要繼續進行 /worthy-commits 嗎？」
+- 最後問 user：「要繼續進行 /summarize-commits 嗎？」
