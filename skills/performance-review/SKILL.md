@@ -30,14 +30,14 @@ Run steps in order, or jump to any step individually:
 
 ## Setup
 
-When a user starts for the first time, run through these steps before anything else.
+When a user starts for the first time, run through these steps before anything else. **Run all commands directly using the Bash tool — do not ask the user to run them.**
 
 **1. Run setup script**
 
-從專案根目錄執行，會自動建立所有需要的目錄並設定 `.gitignore`：
+直接執行（不要叫 user 自己跑）：
 
 ```bash
-uv run skills/performance-review/scripts/setup.py
+bash skills/performance-review/scripts/setup.sh
 ```
 
 建立的結構：
@@ -52,6 +52,8 @@ output/
 ```
 
 **2. Copy CLAUDE.md**
+
+直接執行：
 
 ```bash
 cp skills/performance-review/assets/CLAUDE.md.example CLAUDE.md

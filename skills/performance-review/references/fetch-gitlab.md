@@ -21,6 +21,19 @@
 
 ---
 
+## 詢問 user 的資訊
+
+收集完資訊後，**直接用 Bash tool 執行指令**，不要叫 user 自己跑。
+
+詢問：
+
+1. 「你要抓整個 group、還是指定幾個 repo？」
+2. 若選 group：「group 的名稱或路徑是什麼？」
+3. 若選 repo：「請提供 repo 的 path（格式：group/repo-name），可以多個」
+4. 「要抓幾個月的記錄？（預設 6 個月）」
+
+---
+
 ## 執行方式
 
 從**專案根目錄**執行（確保 `input/commits/` 的相對路徑正確）：
@@ -38,17 +51,6 @@ uv run skills/performance-review/scripts/fetch_gitlab.py --mine
 # 調整抓取區間（預設 6 個月）
 uv run skills/performance-review/scripts/fetch_gitlab.py --group <group> --months 3
 ```
-
----
-
-## 詢問 user 的資訊
-
-不確定用哪種方式時，詢問：
-
-1. 「你要抓整個 group、還是指定幾個 repo？」
-2. 若選 group：「group 的名稱或路徑是什麼？」
-3. 若選 repo：「請提供 repo 的 path（格式：group/repo-name），可以多個」
-4. 「要抓幾個月的記錄？（預設 6 個月）」
 
 ---
 
