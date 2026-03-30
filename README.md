@@ -4,7 +4,6 @@
 
 ## 前置需求
 
-- [uv](https://docs.astral.sh/uv/)
 - [Claude Code](https://claude.ai/code)
 
 ---
@@ -25,7 +24,7 @@
 ### 1. 初始化目錄結構
 
 ```bash
-uv run skills/performance-review/scripts/setup.py
+bash skills/performance-review/scripts/setup.sh
 ```
 
 建立 `input/`、`output/` 等所需目錄，並設定 `.gitignore`。
@@ -104,7 +103,7 @@ npx @marp-team/marp-cli output/slides.md --pptx
 ├── CLAUDE.md                          # Claude Code context（從 assets/ 複製）
 ├── .env                               # API 憑證（git ignored）
 ├── .env.example                       # 環境變數範本
-├── input/                             # 由 setup.py 建立（git ignored）
+├── input/                             # 由 setup.sh 建立，git ignored
 │   ├── commits/                       # fetch-gitlab 產出
 │   ├── issues/                        # fetch-redmine 產出
 │   └── notes/                         # 個人筆記
@@ -113,7 +112,7 @@ npx @marp-team/marp-cli output/slides.md --pptx
     └── performance-review/
         ├── SKILL.md                   # Skill 入口
         ├── scripts/
-        │   ├── setup.py               # 初始化目錄結構
+        │   ├── setup.sh               # 初始化目錄結構
         │   ├── fetch_gitlab.py        # 抓取 GitLab commits
         │   └── fetch_redmine.py       # 抓取 Redmine issues
         ├── references/                # 各步驟詳細指令
