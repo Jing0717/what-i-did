@@ -1,4 +1,6 @@
-請讀取 `input/commits/*.yaml` 和 `input/issues/*.yaml` 下所有資料，依 project 整理並產出 `output/summary/projects.md`。
+# summarize-projects
+
+讀取 `input/commits/*.yaml` 和 `input/issues/*.yaml` 下所有資料，依 project 整理並產出 `output/summary/projects.md`。
 
 ---
 
@@ -27,25 +29,14 @@
 
 ---
 
-## [下一個 project]
-...
-
----
-
 ## SOW 建議填法
-
-根據以上整理，SOW table 建議如下：
 
 | Project / Works | Duration | Description |
 |----------------|----------|-------------|
 | [project 名稱] | 2025.10 ~ 2026.02 | [一句話 description] |
-| [project 名稱] | 2026.01 ~ 2026.03 | [一句話 description] |
-...
 ```
-
----
 
 **注意事項：**
 - 若同一個月有多個 project，每個 project 各占一列
 - Duration 格式：`2025.10` 或 `2025.10 ~ 2026.02`（跨月則顯示區間）
-- 產出後告訴 user：「已存至 output/summary/projects.md，可以直接編輯後作為 SOW 的填寫依據，或繼續執行 /summarize-monthly。」
+- 產出後告訴 user：「已存至 output/summary/projects.md，可繼續執行 /summarize-monthly。」

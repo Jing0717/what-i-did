@@ -1,3 +1,8 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["httpx", "pyyaml", "python-dotenv", "rich", "click"]
+# ///
+
 import os
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -120,9 +125,9 @@ def fetch(
 
     \b
     三種使用方式：
-      指定 repo：  uv run auto-pr fetch-gitlab -p group/repo-a -p group/repo-b
-      整個 group： uv run auto-pr fetch-gitlab --group mygroup
-      我的全部：   uv run auto-pr fetch-gitlab --mine
+      指定 repo：  uv run scripts/fetch_gitlab.py -p group/repo-a -p group/repo-b
+      整個 group： uv run scripts/fetch_gitlab.py --group mygroup
+      我的全部：   uv run scripts/fetch_gitlab.py --mine
     """
     if not projects and not group and not mine:
         raise click.UsageError("請指定 --projects、--group 或 --mine 其中一種")
@@ -181,3 +186,7 @@ def fetch(
             console.print(f"[green]✓[/green]  {project}: {len(commits)} commits → {dest}")
 
         console.print(f"\n[bold green]完成[/bold green]：共 {total_commits} 筆 commits")
+
+
+if __name__ == "__main__":
+    fetch()

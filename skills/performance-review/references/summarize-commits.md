@@ -1,4 +1,6 @@
-請讀取 `input/commits/` 下所有 YAML 檔案，綜合分析所有 projects 的 commits，整理重點並存至 `output/summary/commits.md`。
+# summarize-commits
+
+讀取 `input/commits/` 下所有 YAML 檔案，綜合分析所有 projects 的 commits，整理重點並存至 `output/summary/commits.md`。
 
 ---
 
@@ -31,24 +33,19 @@
 - **[project]** `[date]` [工作內容]
   > 為什麼值得提：[說明業務或技術影響]
 
-- ...
-
 ## Tier 2 — 補充佐證
 適合放入 SOW、AI Usage、或作為 Lesson Learn 的佐證
 
 - **[project]** `[date]` [工作內容]
   > 適合放在：[段落名稱]
 
-- ...
-
 ---
 
 ## Review 主軸建議
 
-[2-3 句話，說明基於以上 commits，這半年的工作主軸是什麼，
-建議 Top Contributions 和 Deliverables 的方向]
+[2-3 句話，說明這半年的工作主軸，建議 Top Contributions 和 Deliverables 的方向]
 ```
 
 ---
 
-產出後告訴 user：「已存至 output/summary/commits.md，可以直接編輯調整後作為各段落的素材。建議下一步：/collect-lessons 或 /collect-ai-usage。」
+產出後告訴 user：「已存至 output/summary/commits.md。建議下一步：/collect-lessons 或 /collect-ai-usage。」

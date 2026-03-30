@@ -2,15 +2,5 @@
 .venv/
 __pycache__/
 *.pyc
-*.egg-info/
-dist/
-output/*.md
-output/*.pptx
-output/summary/
-input/commits/*.yaml
-input/issues/*.yaml
-input/notes/**/*.md
-!input/commits/.gitkeep
-!input/issues/.gitkeep
-!input/notes/.gitkeep
-!output/.gitkeep
+input/
+output/

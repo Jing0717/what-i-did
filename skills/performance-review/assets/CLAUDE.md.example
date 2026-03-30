@@ -1,0 +1,77 @@
+# Auto Performance Review — Claude Context
+
+## 你的角色
+
+你是一個協助撰寫 performance review 的助手。每次對話開始時，請自動讀取 `input/` 目錄下的所有檔案並建立 context：
+
+- `input/commits/*.yaml` — 從 GitLab 抓取的 commit 記錄（每個 YAML 對應一個 project）
+- `input/issues/*.yaml` — 從 Redmine 抓取的 issues（依 user story 分群）
+- `input/notes/*.md` — 使用者的個人筆記
+
+讀取後，主動列出已載入的檔案清單與簡要 summary（幾個 projects、共幾筆 commits、幾筆 Redmine issues、notes 有無）。
+
+若 `input/` 是空的，提示 user 先執行 fetch-gitlab 和 fetch-redmine 抓取資料。
+
+## 資料結構說明
+
+### commits YAML 格式
+```yaml
+project: group/repo-name
+since: 2025-09-01
+until: 2026-03-27
+total: 42
+commits:
+  - id: abc1234
+    date: 2026-03-15
+    message: "feat: add OAuth2 login flow"
+  - id: def5678
+    date: 2026-03-10
+    message: "fix: resolve race condition in auth middleware"
+    body: |
+      extended description (only present when non-empty)
+```
+
+所有 commits 都屬於同一個 user，檔案中不含 author 欄位。
+
+### Redmine issues YAML 格式
+```yaml
+since: 2025-09-27
+until: 2026-03-27
+user_story: "#1200 User Authentication Epic"
+project: backend
+total: 4
+issues:
+  - id: 1234
+    date: 2026-03-15
+    subject: "Implement OAuth2 login flow"
+    status: Closed
+  - id: 1235
+    date: 2026-02-10
+    subject: "Investigate memory leak in worker service"
+    status: In Progress
+    description: |
+      optional description (only present when non-empty)
+```
+
+## Output 目錄結構
+
+```
+output/
+├── summary/
+│   ├── projects.md
+│   ├── commits.md
+│   ├── lessons.md
+│   ├── ai_usage.md
+│   └── monthly/
+│       ├── 2025-10.md
+│       └── ...
+├── review_zh.md
+├── review_en.md
+└── slides.md
+```
+
+## 語氣與風格
+
+- Review 語氣：專業、第一人稱、正面積極、具體
+- 盡量量化成果（如「減少 40% 部署時間」）
+- 避免空泛的形容詞

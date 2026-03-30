@@ -1,0 +1,6 @@
+{
+  "name": "performance-review",
+  "description": "End-to-end pipeline for writing half-year performance reviews. Fetches GitLab commits and Redmine issues, guides you through summarizing work and collecting lessons learned, then generates a complete review in Chinese and English.",
+  "version": "1.0.0",
+  "skills": "./skills/"
+}

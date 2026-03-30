@@ -1,3 +1,8 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["httpx", "pyyaml", "python-dotenv", "rich", "click"]
+# ///
+
 import os
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -39,7 +44,7 @@ def fetch_parent_subjects(client: httpx.Client, parent_ids: set[int]) -> dict[in
             resp.raise_for_status()
             result[pid] = resp.json()["issue"]["subject"]
         except httpx.HTTPStatusError:
-            result[pid] = f"#{pid}"  # 無法取得時退回顯示 id
+            result[pid] = f"#{pid}"
     return result
 
 
@@ -70,7 +75,6 @@ def fetch_created_issues(client: httpx.Client, since: datetime) -> list[dict]:
         if offset >= data.get("total_count", 0):
             break
 
-    # 收集所有需要查詢的 parent id
     parent_ids = {
         issue["parent"]["id"]
         for issue in raw_issues
@@ -119,7 +123,6 @@ def fetch_redmine(months: int, output_dir: str):
             except httpx.HTTPStatusError as e:
                 raise click.ClickException(f"Redmine API 錯誤: {e.response.status_code}")
 
-    # 依 user_story 分群
     groups: dict[str, list[dict]] = {}
     for issue in issues:
         groups.setdefault(issue["_group_key"], []).append(issue)
@@ -130,7 +133,6 @@ def fetch_redmine(months: int, output_dir: str):
     }
 
     for story_key, group_issues in groups.items():
-        # 取出 project（同 story 下應相同，取第一筆）
         project = group_issues[0].pop("_project")
         for i in group_issues[1:]:
             i.pop("_project", None)
@@ -164,3 +166,7 @@ def fetch_redmine(months: int, output_dir: str):
         console.print(f"[green]✓[/green]  {story_label}: {len(group_issues)} issues → {dest}")
 
     console.print(f"\n[bold green]完成[/bold green]：共 {len(issues)} 筆 issues，{len(groups)} 個群組")
+
+
+if __name__ == "__main__":
+    fetch_redmine()

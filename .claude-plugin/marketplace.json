@@ -1,0 +1,13 @@
+{
+  "name": "what-i-did",
+  "owner": {
+    "name": "penny"
+  },
+  "plugins": [
+    {
+      "name": "performance-review",
+      "description": "End-to-end pipeline for writing half-year performance reviews.",
+      "source": "."
+    }
+  ]
+}

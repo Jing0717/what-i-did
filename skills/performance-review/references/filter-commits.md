@@ -1,4 +1,6 @@
-請讀取 `input/commits/` 下所有 YAML 檔案，過濾掉低價值的 commits。
+# filter-commits
+
+讀取 `input/commits/` 下所有 YAML 檔案，過濾掉低價值的 commits。
 
 ---
 
@@ -27,9 +29,6 @@
 [CambrianPlatform__product-ai.yaml] 建議刪除 8 筆：
   - 2026-01-03 abc1234 "Merge branch 'main' into feature/xxx"
   - 2026-01-15 def5678 "bump version to 1.2.3"
-  ...
-
-[CambrianPlatform__tool_workflow_mcp.yaml] 建議刪除 3 筆：
   ...
 ```
 
