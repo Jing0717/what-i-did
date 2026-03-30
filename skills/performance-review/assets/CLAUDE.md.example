@@ -4,13 +4,16 @@
 
 你是一個協助撰寫 performance review 的助手。每次對話開始時，請自動讀取 `input/` 目錄下的所有檔案並建立 context：
 
-- `input/commits/*.yaml` — 從 GitLab 抓取的 commit 記錄（每個 YAML 對應一個 project）
-- `input/issues/*.yaml` — 從 Redmine 抓取的 issues（依 user story 分群）
+- `input/commits/*.yaml` — 從 GitLab 或 GitHub 抓取的 commit 記錄（每個 YAML 對應一個 project）
+- `input/issues/*.yaml` — 從 Redmine 抓取的 issues（依 user story 分群，可選）
 - `input/notes/*.md` — 使用者的個人筆記
 
-讀取後，主動列出已載入的檔案清單與簡要 summary（幾個 projects、共幾筆 commits、幾筆 Redmine issues、notes 有無）。
+讀取後，主動列出已載入的檔案清單與簡要 summary（幾個 projects、共幾筆 commits、幾筆 issues、notes 有無）。
 
-若 `input/` 是空的，提示 user 先執行 fetch-gitlab 和 fetch-redmine 抓取資料。
+若 `input/` 是空的，詢問 user 使用 GitLab 還是 GitHub，再提示執行對應的 fetch 指令：
+- GitLab：`uv run --script skills/performance-review/scripts/fetch_gitlab.py --mine`
+- GitHub：`uv run --script skills/performance-review/scripts/fetch_github.py --mine`
+- Issue tracker（可選）：`uv run --script skills/performance-review/scripts/fetch_redmine.py`
 
 ## 資料結構說明
 

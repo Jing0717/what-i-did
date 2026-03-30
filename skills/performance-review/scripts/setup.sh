@@ -27,6 +27,6 @@ fi
 echo ""
 echo "Setup complete. Next steps:"
 echo "  1. Copy skills/performance-review/assets/CLAUDE.md.example → CLAUDE.md"
-echo "  2. Run fetch-gitlab to populate input/commits/"
-echo "  3. Run fetch-redmine to populate input/issues/"
+echo "  2. Run fetch-gitlab or fetch-github to populate input/commits/"
+echo "  3. Run fetch-redmine to populate input/issues/ (optional)"
 echo "  4. (Optional) Add personal notes to input/notes/"
