@@ -40,6 +40,13 @@ def get_username() -> str:
     return username
 
 
+def get_authors() -> list[str]:
+    authors_env = os.getenv("GITLAB_AUTHORS", "").strip()
+    if authors_env:
+        return [a.strip() for a in authors_env.split(",") if a.strip()]
+    return [get_username()]
+
+
 def paginate(client: httpx.Client, url: str, params: dict | None = None) -> list[dict]:
     results = []
     page = 1
@@ -72,25 +79,31 @@ def fetch_commits(
     project_path: str,
     since: datetime,
     until: datetime,
-    author: str,
+    authors: list[str],
 ) -> list[dict]:
     encoded = project_path.replace("/", "%2F")
-    commits_raw = paginate(
-        client,
-        f"/api/v4/projects/{encoded}/repository/commits",
-        {"since": since.isoformat(), "until": until.isoformat(), "author": author},
-    )
+    seen_ids: set[str] = set()
     result = []
-    for c in commits_raw:
-        body = c.get("message", "").replace(c["title"], "").strip()
-        entry: dict = {
-            "id": c["short_id"],
-            "date": c["created_at"][:10],
-            "message": c["title"],
-        }
-        if body:
-            entry["body"] = body
-        result.append(entry)
+    for author in authors:
+        commits_raw = paginate(
+            client,
+            f"/api/v4/projects/{encoded}/repository/commits",
+            {"since": since.isoformat(), "until": until.isoformat(), "author": author, "all": "true"},
+        )
+        for c in commits_raw:
+            if c["short_id"] in seen_ids:
+                continue
+            seen_ids.add(c["short_id"])
+            body = c.get("message", "").replace(c["title"], "").strip()
+            entry: dict = {
+                "id": c["short_id"],
+                "date": c["created_at"][:10],
+                "message": c["title"],
+            }
+            if body:
+                entry["body"] = body
+            result.append(entry)
+    result.sort(key=lambda x: x["date"], reverse=True)
     return result
 
 
@@ -160,7 +173,8 @@ def fetch(
                 raise click.ClickException(f"無法查詢 membership projects: {e.response.status_code}")
 
         all_projects = list(dict.fromkeys(all_projects))
-        console.print(f"\n共 {len(all_projects)} 個 projects，以 [bold]{username}[/bold] 為 author 抓 commits ...\n")
+        authors = get_authors()
+        console.print(f"\n共 {len(all_projects)} 個 projects，以 [bold]{', '.join(authors)}[/bold] 為 author 抓 commits ...\n")
 
         total_commits = 0
         for project in all_projects:
@@ -172,7 +186,7 @@ def fetch(
             ) as progress:
                 progress.add_task("fetch")
                 try:
-                    commits = fetch_commits(client, project, since, until, username)
+                    commits = fetch_commits(client, project, since, until, authors)
                 except httpx.HTTPStatusError as e:
                     console.print(f"[yellow]⚠[/yellow]  {project}: skip ({e.response.status_code})")
                     continue

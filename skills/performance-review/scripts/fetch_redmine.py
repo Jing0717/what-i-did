@@ -144,7 +144,7 @@ def fetch_redmine(months: int, output_dir: str):
             story_label = "（無所屬 User Story）"
         else:
             story_id = story_key.split(" ")[0].lstrip("#")
-            slug = story_key.split(" ", 1)[1].lower().replace(" ", "-")[:40] if " " in story_key else story_id
+            slug = story_key.split(" ", 1)[1].lower().replace(" ", "-").replace("/", "-")[:40] if " " in story_key else story_id
             filename = f"redmine_story_{story_id}_{slug}.yaml"
             story_label = story_key
 
