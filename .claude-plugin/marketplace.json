@@ -7,7 +7,11 @@
     {
       "name": "performance-review",
       "description": "End-to-end pipeline for writing half-year performance reviews.",
-      "source": "."
+      "source": {
+        "source": "github",
+        "repo": "pei9564/what-i-did",
+        "ref": "main"
+      }
     }
   ]
 }

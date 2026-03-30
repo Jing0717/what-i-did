@@ -7,7 +7,20 @@
 - [uv](https://docs.astral.sh/uv/)
 - [Claude Code](https://claude.ai/code)
 
-## 快速開始
+---
+
+## 安裝（透過 Plugin）
+
+```bash
+/plugin marketplace add pei9564/what-i-did
+/plugin install performance-review@what-i-did
+```
+
+安裝後直接告訴 Claude「幫我準備 performance review」即可開始。
+
+---
+
+## 從原始碼使用
 
 ### 1. 初始化目錄結構
 
@@ -35,7 +48,7 @@ claude
 
 ---
 
-## 完整流程（Claude 會自動引導）
+## 流程
 
 | 步驟 | 說明 |
 |------|------|
@@ -55,13 +68,8 @@ claude
 
 ## 個人筆記
 
-在 `input/notes/` 放 `.md` 檔案，補充 commits 看不出來的工作脈絡：
+在 `input/notes/` 放 `.md` 檔案，補充 commits 看不出來的工作脈絡。格式不限，例如：
 
-```
-input/notes/notes.md
-```
-
-格式不限，例如：
 ```
 - Q4 跨部門 API 整合，和 infra team 來回討論了三週
 - 幫新人 onboarding，帶了兩個人
@@ -90,23 +98,17 @@ npx @marp-team/marp-cli output/slides.md --pptx
 
 ```
 .
-├── CLAUDE.md                          # Claude Code 自動載入的 context（從 assets/ 複製）
+├── .claude-plugin/
+│   ├── plugin.json                    # Plugin 定義
+│   └── marketplace.json               # Marketplace 設定
+├── CLAUDE.md                          # Claude Code context（從 assets/ 複製）
 ├── .env                               # API 憑證（git ignored）
 ├── .env.example                       # 環境變數範本
-├── input/
-│   ├── commits/                       # fetch-gitlab 產出（git ignored）
-│   ├── issues/                        # fetch-redmine 產出（git ignored）
-│   └── notes/                         # 個人筆記（git ignored）
+├── input/                             # 由 setup.py 建立（git ignored）
+│   ├── commits/                       # fetch-gitlab 產出
+│   ├── issues/                        # fetch-redmine 產出
+│   └── notes/                         # 個人筆記
 ├── output/                            # 所有產出（git ignored）
-│   ├── summary/
-│   │   ├── projects.md
-│   │   ├── commits.md
-│   │   ├── lessons.md
-│   │   ├── ai_usage.md
-│   │   └── monthly/
-│   ├── review_zh.md
-│   ├── review_en.md
-│   └── slides.md
 └── skills/
     └── performance-review/
         ├── SKILL.md                   # Skill 入口
@@ -115,18 +117,6 @@ npx @marp-team/marp-cli output/slides.md --pptx
         │   ├── fetch_gitlab.py        # 抓取 GitLab commits
         │   └── fetch_redmine.py       # 抓取 Redmine issues
         ├── references/                # 各步驟詳細指令
-        │   ├── fetch-gitlab.md
-        │   ├── fetch-redmine.md
-        │   ├── filter-commits.md
-        │   ├── summarize-projects.md
-        │   ├── summarize-monthly.md
-        │   ├── summarize-commits.md
-        │   ├── collect-lessons.md
-        │   ├── collect-ai-usage.md
-        │   ├── draft-section.md
-        │   ├── generate-review-zh.md
-        │   ├── generate-review-en.md
-        │   └── generate-ppt.md
         └── assets/
             ├── CLAUDE.md.example      # 複製到專案根目錄使用
             └── review_template.md     # Review 結構模板
